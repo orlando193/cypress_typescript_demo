@@ -1,0 +1,143 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 3,
+    "passes": 3,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-06-13T08:26:20.134Z",
+    "end": "2026-06-13T08:26:31.116Z",
+    "duration": 10982,
+    "testsRegistered": 3,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "74036ba5-d28a-4c7f-99f3-bbce3c16d05c",
+      "title": "",
+      "fullFile": "cypress\\e2e\\proccessOrder.spec.ts",
+      "file": "cypress\\e2e\\proccessOrder.spec.ts",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "99eeb20c-4b69-445a-9fe3-878b6e25ff90",
+          "title": "Process order tests",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should be able to process order successfully",
+              "fullTitle": "Process order tests should be able to process order successfully",
+              "timedOut": null,
+              "duration": 5130,
+              "state": "passed",
+              "speed": "medium",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "homepage.addItemsToCart(2);\nhomepage.clickshoppingCart();\ncartPage.getCartItemCount().should('eq', 2);\ncartPage.clickCheckout();\ncheckOutPage.fillFirstName(\"John\");\ncheckOutPage.fillLastName(\"Doe\");\ncheckOutPage.fillPostalCode(\"12345\");\ncheckOutPage.clickContinue();\ncheckOutOverviewPage.verifyItemCount(2);\ncheckOutOverviewPage.clickFinish();\ncheckOutCompletePage.successMessage.should('be.visible');",
+              "err": {},
+              "uuid": "22343b4b-87d2-4ac0-9d66-de10b450b3db",
+              "parentUUID": "99eeb20c-4b69-445a-9fe3-878b6e25ff90",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should not be able to continue checkout with empty fields",
+              "fullTitle": "Process order tests should not be able to continue checkout with empty fields",
+              "timedOut": null,
+              "duration": 4835,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "homepage.addItemsToCart(1);\ncy.wait(1000); // Wait for the cart to update\nhomepage.clickshoppingCart();\ncy.wait(1000); // Wait for the cart to update\ncartPage.clickCheckout();\ncy.wait(1000); // Wait for the cart to update\ncheckOutPage.clickContinue();\ncy.wait(1000); // Wait for the cart to update\ncheckOutPage.errorMessage.should('be.visible');",
+              "err": {},
+              "uuid": "48e78a55-cec3-49b3-a3b5-0082cbbb13e3",
+              "parentUUID": "99eeb20c-4b69-445a-9fe3-878b6e25ff90",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should be able to cancel checkout",
+              "fullTitle": "Process order tests should be able to cancel checkout",
+              "timedOut": null,
+              "duration": 792,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "homepage.addItemsToCart(1);\nhomepage.clickshoppingCart();\ncartPage.clickCheckout();\ncheckOutPage.clickCancel();\ncy.url().should('include', '/cart.html');",
+              "err": {},
+              "uuid": "ac861d3f-e4f7-49d8-8d8e-b09a6e5eec0c",
+              "parentUUID": "99eeb20c-4b69-445a-9fe3-878b6e25ff90",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "22343b4b-87d2-4ac0-9d66-de10b450b3db",
+            "48e78a55-cec3-49b3-a3b5-0082cbbb13e3",
+            "ac861d3f-e4f7-49d8-8d8e-b09a6e5eec0c"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 10757,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.2.0"
+    }
+  }
+}
