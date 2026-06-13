@@ -47,7 +47,7 @@ cypress/
 │   └── users.json               # User credentials
 └── support/
     ├── commands.ts              # Custom Cypress commands
-    └── e2e.js                   # E2E configuration
+    └── e2e.ts                   # E2E configuration and accessibility setup
 ```
 
 ## 🔐 Authentication
@@ -177,7 +177,15 @@ checkOutPage
     .clickContinue()
 ```
 
-### 4. TypeScript Configuration
+### 4. Accessibility Testing with Cypress A11y
+This repo includes automated accessibility validation using `cypress-axe` and `axe-core`.
+- **Support file**: `cypress/support/e2e.ts` imports `cypress-axe` globally
+- **Accessibility spec**: `cypress/e2e/accessibility.spec.ts` validates inventory, cart, checkout, and review pages
+- **How it works**: `cy.injectAxe()` injects Axe into the page, then `cy.checkA11y()` scans for violations
+- **WCAG-focused checks**: Uses `wcag2aa` by default for robust coverage
+- **Benefits**: catches accessibility regressions as part of normal Cypress runs and improves UI quality
+
+### 5. TypeScript Configuration
 Optimized for Cypress compatibility:
 - `module: "commonjs"` - CommonJS module format
 - `moduleResolution: "node"` - Node.js module resolution
@@ -211,9 +219,24 @@ npx cypress run
 # Run specific spec file
 npx cypress run --spec "cypress/e2e/proccessOrder.spec.ts"
 
+# Run accessibility checks
+npx cypress run --spec "cypress/e2e/accessibility.spec.ts"
+
 # Open Cypress Test Runner (interactive mode)
 npx cypress open
 ```
+
+### Accessibility Guide
+
+`cypress/e2e/accessibility.spec.ts` validates key pages in the checkout workflow:
+- Inventory page
+- Cart page
+- Checkout form page
+- Order overview page
+
+Each check uses `cy.injectAxe()` and `cy.checkA11y()` to scan the page DOM for accessibility issues.
+
+If a violation is detected, Cypress fails the test and reports the issue in the console/report.
 
 ### View Test Reports
 
